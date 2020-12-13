@@ -1,0 +1,2 @@
+# Installation
+The installation for this library is simple! Since this is a header only library you can put the headers in any project and it will just work out of the box. Once you have your headers in a suitable folder you are just going to need to include UVKLog.h and you are basically done and you can now move on to [logging to the console](https://github.com/MadLadSquad/UVKLog/wiki/Logging-to-the-console)!
