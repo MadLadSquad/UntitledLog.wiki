@@ -1,3 +1,5 @@
+# Installation
+Copy the files in the `src` folder and compile them directly into your project just like any other file you have written yourself
 # Log Types
 There are 5 log types in the LogType enum
 ```cpp
