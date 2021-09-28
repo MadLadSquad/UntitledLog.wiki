@@ -38,3 +38,43 @@ File logging exclusively logs to files. A log file needs to be initialized befor
 ```cpp
 logger.fileLog("I am a warning", UVK_LOG_TYPE_WARNING, 10, " , ", 5.5f, true, '&');
 ```
+# ImGui widget
+To use the ImGui widget call this
+```cpp
+#define UVK_LOG_IMGUI
+```
+before you include it as `UVKLogImGui.h`
+
+Before you are ready you have to make sure you have a ready Dear ImGui context and that you can include the following ImGui headers
+```cpp
+#include "imgui.h"
+#include "cpp/imgui_stdlib.h"
+```
+If it causes a compilation error change your include paths accordingly
+## Instantiating and running the widget
+Create an instance of the `UVKLogImGui` class. In the init function for your ImGui context you can change the colours for the different message types by calling the `setLogColour` with the colour represented as 4D vector(x = R, y = G, z = B, w = Alpha)
+
+When you are done with the initialization you can add the draw function. If you want to incorporate the widget into your own window use the `display` function which will only draw the widget's contents
+
+If you just want the widget and won't make any modifications you can call `displayFull` with an argument being a reference to a bool. This function will display a new Dear ImGui window containing only the widget. The boolean you pass is used for checking weather the window is open or not 
+## Adding commands
+By default the console widget ships with only 2 commmands
+- help
+- clear
+
+You can add more commands using the `addCommand` function. It takes a struct of type `CommandType`. This struct contains the following variables
+```cpp
+struct CommandType
+{
+    std::string cmd; // the name of the command;
+    std::string cmdHint; // shown in the help message
+    std::function<void(void)> func; // executes the command instructions
+};
+```
+
+## Printing stuff to the console
+Anything you print using the `UVKLog` class is printed in the console. You can also print text without the formatting using
+```cpp
+static void addToMessageLog(const std::string& msg, LogType type);
+```
+inside of the `UVKLogImGui` class. This function takes a string and a `LogType`. The `type` parameter here just determines the colour and doesn't add any formatting
