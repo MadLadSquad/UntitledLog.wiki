@@ -1,5 +1,7 @@
 # Installation
 Copy the files in the `src` folder and compile them directly into your project just like any other file you have written yourself
+
+There are currently 2 branches, `master` and `noimgui`. The master branch contains everything discussed here while the `noimgui` branch doesn't include the dear imgui widget. Both branches are synchronized!
 # Log Types
 There are 5 log types in the LogType enum
 ```cpp
