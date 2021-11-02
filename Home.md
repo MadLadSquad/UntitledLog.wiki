@@ -24,22 +24,25 @@ To log to the console call the console log function with a string of message, a 
 ```cpp
 logger.consoleLog("I am a warning", UVK_LOG_TYPE_WARNING, 10, " , ", 5.5f, true, '&');
 ```
-# General and File log
+# File log
 ## Initializing a log file
 You can create a log file by calling the `setLogFileLocation` function. This function can also be used to change the file you are logging to
 ```cpp
 logger.setLogFileLocation("Hello.txt");
-```
-## General logging
-General logging logs to the console and to a file. It works similarly to console logging but a file to log to needs to be initialized before you start to log
-```cpp
-logger.generalLog("I am a warning", UVK_LOG_TYPE_WARNING, 10, " , ", 5.5f, true, '&');
 ```
 ## File logging
 File logging exclusively logs to files. A log file needs to be initialized before you start to log. 
 ```cpp
 logger.fileLog("I am a warning", UVK_LOG_TYPE_WARNING, 10, " , ", 5.5f, true, '&');
 ```
+# Error crashing
+If you want to crash your program when you call a log function with the error type, all you need to do is call
+```cpp
+logger.setCrashOnError(true);
+```
+This can also disable error crashing when set to false
+
+Additionally there is a macro that you can use to wait for input before crashing. Define `NO_INSTANT_CRASH` to enable it!
 # ImGui widget
 To use the ImGui widget call this
 ```cpp
