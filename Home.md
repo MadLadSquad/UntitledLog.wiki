@@ -64,7 +64,7 @@ UVKLog::Logger::log("Hello, World!", UVK_LOG_TYPE_SUCCESS, " Here we have a regu
 ```
 
 # Using the dear imgui console widget
-To use the console widget first go back [here]() to see how you can enable it. Now that you have it enabled you can use the `UVKLog::ImGuiConsole` class.
+To use the console widget first go back [here](https://github.com/MadLadSquad/UntitledLog/wiki#enabling-the-dear-imgui-console-widget) to see how you can enable it. Now that you have it enabled you can use the `UVKLog::ImGuiConsole` class.
 
 Create an instance of the class, next in you game loop decide on how you want to display it. 
 
