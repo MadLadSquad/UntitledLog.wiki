@@ -14,6 +14,7 @@ You can enable the dear imgui console widget by including `UVKLogImGui.h`, havin
 
 # Standard Logging
 There is a single class you can use for all your logging needs, this class is the `Logger` class, part of the `UVKLog` namespace in the `UVKLog.h` header. The `logger class contains the following static functions that you can use for logging
+
 1. `void setCrashOnError(bool bError)` - If set to true every time you call the log function with an error as the type it will terminate the application
 1. `void setCurrentLogFile(const char* file)` - Sets the current file we're logging to, to a different one or initializes a new file
 1. `void setLogOperation(LogOperations op)` - Sets the current log operation
@@ -47,6 +48,7 @@ enum LogType
 The types other than `ERROR` don't have any functionality other than being displayed with a different title and colour in the terminal/GUI console. By default the `ERROR` type also works like the others but you can enable termination on errors, which will terminate your process when an error is logged.
 
 The different log types are represented with different colours in the terminal/GUI console, here is a lookup table:
+
 1. SUCCESS - Green
 1. NOTE - Blue
 1. MESSAGE - White/Grey
