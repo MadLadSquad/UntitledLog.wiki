@@ -132,7 +132,7 @@ To change the colours you can use the `void setLogColour(ImVec4 colours, LogType
 ## Adding Commands
 By default, there are 2 commands in the console, `clear` and `help` which are self-explanatory. 
 
-To add your own commands, you can initialize a struct of type `CommandType`, which looks like this:
+To add your own commands, you can initialise a struct of type `CommandType`, which looks like this:
 ```cpp
 struct CommandType
 {
@@ -149,7 +149,7 @@ The `cmdHint` string defines the string to be shown in the help message.
 The `func` function pointer is called when the command is found. It takes a `const std::string&` which you can use to
 parse additional arguments.
 
-After you have your struct initialized, you can pass it to the `UVKLog::ImGuiConsole::addCommand(const CommandType& cmd)` function.
+After you have your struct initialised, you can pass it to the `UVKLog::ImGuiConsole::addCommand(const CommandType& cmd)` function.
 
 After you have added this, your command is ready to be used. Example:
 ```cpp
