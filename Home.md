@@ -4,13 +4,10 @@ your compilation sources. After that, add an include directive for `UVKLog.h` in
 
 ## Additional Features
 ### Compiling for a library
-Compiling the logger as part of a larger library and want to export the symbols? To do that you need to:
+If you want to export the symbols of the library out of a DLL, simply define the `MLS_EXPORT_LIBRARY` macro. 
+Then when building the library, make sure the macro `MLS_LIB_COMPILE` is enabled.
 
-1. Define the `UVK_LOG_EXPORT_FROM_LIBRARY`
-1. Make sure the `UVK_LIB_COMPILE` macro is defined when compiling the larger library
-
-When compiling with `UVK_LIB_COMPILE`, you export your symbols for Windows using `__declspec(dllexport)`, and when it's disabled,
-it uses `__declspec(dllimport)`.
+Users of CMake will have that enabled by default.
 
 ## No instant error termination
 Handling errors will be explained below. Most of the time, an error will crash the application immediately, except if the `NO_INSTANT_CRASH`
