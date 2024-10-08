@@ -1,0 +1,2 @@
+- [Home](https://github.com/MadLadSquad/UntitledLog/wiki/Home)
+- [Installation and configuration]()
