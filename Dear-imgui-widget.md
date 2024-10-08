@@ -43,3 +43,18 @@ struct CommandType
 };
 ```
 
+## C API
+The C API looks like this:
+```cpp
+ULog_CImGuiConsole ULog_ImGuiConsole_init();
+void ULog_ImGuiConsole_displayFull(ULog_CImGuiConsole* self, bool* bOpen, bool* bInteractingWithTextbox);
+void ULog_ImGuiConsole_display(ULog_CImGuiConsole* self, bool* bInteractingWithTextbox);
+
+void ULog_addMessageToLow(const char* message, ULog_LogType type);
+void ULog_addCommand(const char* cmd, const char* cmdHint, ULog_ImGuiConsole_CommandFunc func);
+
+void ULog_setLogColour(ULog_CImGuiConsole* self, ULog_Vec4 colour, ULog_LogType type);
+```
+As you can see the functions are the same, except that they take a reference to `ULog_CImGuiConsole`. To get an instance of it, call `ULog_ImGuiConsole_init`.
+
+Another difference is that, `addCommand` uses the members of `CommandType` directly as function arguments, instead of using a ported version of the `CommandType` struct.
