@@ -1,2 +1,5 @@
 - [Home](https://github.com/MadLadSquad/UntitledLog/wiki/Home)
 - [Installation and configuration](https://github.com/MadLadSquad/UntitledLog/wiki/Installation-and-configuration)
+- Logging
+- [Timers](https://github.com/MadLadSquad/UntitledLog/wiki/Timers)
+- Dear imgui widget
