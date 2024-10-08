@@ -2,4 +2,4 @@
 - [Installation and configuration](https://github.com/MadLadSquad/UntitledLog/wiki/Installation-and-configuration)
 - Logging
 - [Timers](https://github.com/MadLadSquad/UntitledLog/wiki/Timers)
-- Dear imgui widget
+- [Dear imgui widget](https://github.com/MadLadSquad/UntitledLog/wiki/Dear-imgui-widget)
