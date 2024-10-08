@@ -1,33 +1,3 @@
-# Installation
-The library is designed to be statically compiled into your project. Simply copy the files to your project and add them to
-your compilation sources. After that, add an include directive for `UVKLog.h` in one of your files and you're done
-
-## Additional Features
-### Compiling for a library
-If you want to export the symbols of the library out of a DLL, simply define the `MLS_EXPORT_LIBRARY` macro. 
-Then when building the library, make sure the macro `MLS_LIB_COMPILE` is enabled.
-
-Users of CMake will have that enabled by default.
-
-## No instant error termination
-Handling errors will be explained below. Most of the time, an error will crash the application immediately, except if the `NO_INSTANT_CRASH`
-macro is defined. It does the following:
-
-1. If defined: inserts a call to `std::cin.get()`, before calling `std::terminate`
-1. If not defined: does nothing
-
-This is useful in debug cases where you want to check the last frame of your running program before completely crashing.
-
-## Enabling the dear imgui console widget
-To enable the dear imgui console widget do the following:
-
-1. Include `UVKLogImGui.h`
-1. Have `imgui.h` in your include path
-1. Define the `UVK_LOG_IMGUI` macro
-
-This widget provides a simple console interface where every log is recorded to a buffer,
-which you can view in dear imgui. Additionally, you can also add your own commands. Using the widget is explained below.
-
 # Standard Logging
 There is a single class you can use for all your logging needs, this class is the `Logger` class, part of the `UVKLog`
 namespace in the `UVKLog.h` header. The `Logger` class contains the following static functions that you can use for
