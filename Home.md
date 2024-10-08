@@ -136,33 +136,3 @@ but unlike the normal log function, it doesn't have any formatting. Here is an e
 ```cpp
 UVKLog::ImGuiConsole::addToMessageLog("Test", UVK_LOG_TYPE_MESSAGE);
 ```
-
-# Utility classes
-## The Timer class
-Together with the logging library and console widget, we also include a `Timer` class that is used to record how much time a task takes.
-
-Usage:
-
-1. Create an instance of the `Timer` class
-1. Call the `start` function to start the timer
-1. Call the `stop` function to stop the timer
-1. Get the time using the `get` function
-
-If you want to continue recording, call the `stop` function again without calling the `start` function.
-In reality the `start` function simply resets the timer, so not calling it allows you to use the same timer object multiple times.
-
-Here's an example:
-```cpp
-Timer timer;
-timer.start();
-
-doStuff();
-
-timer.stop()
-UVKLog::Logger::log("doStuff took ", UVK_LOG_TYPE_NOTE, timer.get(), " milliseconds!");
-
-doStuff2();
-
-UVKLog::Logger::log("doStuff and doStuff2 took ", UVK_LOG_TYPE_NOTE, timer.get(), " milliseconds!");
-```
-
