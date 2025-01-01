@@ -24,6 +24,7 @@ To configure the logger, you can use the following functions:
 
 1. `setCrashOnErrors` - if set to `true` the application will terminate when an error is encountered
 1. `setCurrentLogFile` - sets the current log file to the provided string location. This resets the file stream if one was previously open and opens a new file stream
+1. `setEnableLogging` - if set to `false` calling any log function will not produce any output
 1. `setLogOperation` - changes the log operation
 
 There are 3 types of log operations, which are represented by the `LogOperations` enum:
