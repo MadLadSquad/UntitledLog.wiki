@@ -41,6 +41,7 @@ enum LogOperations
 The C API is really similar to the C++ API and looks like this:
 ```cpp
 void ULog_Logger_setCrashOnError(bool bError);
+void ULog_Logger_setEnableLogging(bool bEnable);
 void ULog_Logger_setCurrentLogFile(const char* file);
 void ULog_Logger_setLogOperations(ULog_LogOperations op);
 void ULog_Logger_log(ULog_LogType type, const char* fmt, ...);
