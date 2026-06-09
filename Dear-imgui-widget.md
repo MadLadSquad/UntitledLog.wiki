@@ -23,13 +23,13 @@ public:
 ### Display functions
 There are 2 functions which can be used to render the widget:
 
-1. `display` - renders the widget inline. Takes an optional boolean, that if not set to `nullptr`, can be used to check if the user is currently interacting with a text box
-1. `displayFull` - renders the widget inside a dear imgui window. Takes a boolean reference for checking, whether the window is open, and an optional boolean, that if not set to `nullptr`, can be used to check if the user is currently interacting with a text box
+1. `display` - renders the widget inline. Takes an optional boolean that, if not set to `nullptr`, can be used to check if the user is currently interacting with a text box
+1. `displayFull` - renders the widget inside a dear imgui window. Takes a boolean reference for checking whether the window is open, and an optional boolean that, if not set to `nullptr`, can be used to check if the user is currently interacting with a text box
 
 ### Messages and commands
 The remaining functions deal with adding custom commands and controlling the formatting of messages:
 
-1. `addToMessageLog` - Adds a coloured message without the formatting thats prepended to all messages
+1. `addToMessageLog` - Adds a coloured message without the formatting that's prepended to all messages
 1. `addCommand` - Adds a custom console command
 1. `setLogColour` - Changes the colour for a log type
 
@@ -55,6 +55,6 @@ void ULog_addCommand(const char* cmd, const char* cmdHint, ULog_ImGuiConsole_Com
 
 void ULog_setLogColour(ULog_CImGuiConsole* self, ULog_Vec4 colour, ULog_LogType type);
 ```
-As you can see the functions are the same, except that they take a reference to `ULog_CImGuiConsole`. To get an instance of it, call `ULog_ImGuiConsole_init`.
+As you can see, the functions are the same, except that they take a reference to `ULog_CImGuiConsole`. To get an instance of it, call `ULog_ImGuiConsole_init`.
 
-Another difference is that, `addCommand` uses the members of `CommandType` directly as function arguments, instead of using a ported version of the `CommandType` struct.
+Another difference is that `addCommand` uses the members of `CommandType` directly as function arguments, instead of using a ported version of the `CommandType` struct.

@@ -4,7 +4,7 @@ To do a log, simply call the `ULog::Logger::log` function, which looks like this
 template<typename... args>
 static void log(const char* message, LogType type, args&&... argv) noexcept
 ```
-It takes a message as a string, a `LogType` enum that specifies the type of the message and a list of variadic arguments which can contain any `std::ostream` compatible types.
+It takes a message as a string, a `LogType` enum that specifies the type of the message and a list of variadic arguments which can contain any `std::ostream`-compatible types.
 
 The `LogType` enum looks like this:
 ```cpp
@@ -22,9 +22,9 @@ Different log types are prepended with different text and are displayed with dif
 ### Configuring the logger
 To configure the logger, you can use the following functions:
 
-1. `setCrashOnErrors` - if set to `true` the application will terminate when an error is encountered
+1. `setCrashOnErrors` - if set to `true`, the application will terminate when an error is encountered
 1. `setCurrentLogFile` - sets the current log file to the provided string location. This resets the file stream if one was previously open and opens a new file stream
-1. `setEnableLogging` - if set to `false` calling any log function will not produce any output
+1. `setEnableLogging` - if set to `false`, calling any log function will not produce any output
 1. `setLogOperation` - changes the log operation
 
 There are 3 types of log operations, which are represented by the `LogOperations` enum:
@@ -47,6 +47,6 @@ void ULog_Logger_setLogOperations(ULog_LogOperations op);
 void ULog_Logger_log(ULog_LogType type, const char* fmt, ...);
 void ULog_Logger_logV(ULog_LogType type, const char* fmt, va_list va_list);
 ```
-The main differences are that namespaces and class names are separated with `_` due to the lack of support for namespaces and classes in C and the 2 different versions of the `ULog_Logger_log` function.
+The main differences are that namespaces and class names are separated with `_` due to the lack of support for namespaces and classes in C, and that there are 2 different versions of the `ULog_Logger_log` function.
 
 In the C API, the `ULog_Logger_log` function uses a format string and a variadic arguments list. You can also use `ULog_Logger_logV`, which takes a `va_list` instead of an ellipsis expression. More info on how the formatting string should be structured can be found [here](https://en.cppreference.com/w/c/io/fprintf).
