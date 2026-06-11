@@ -50,7 +50,7 @@ ULog_CImGuiConsole ULog_ImGuiConsole_init();
 void ULog_ImGuiConsole_displayFull(ULog_CImGuiConsole* self, bool* bOpen, bool* bInteractingWithTextbox);
 void ULog_ImGuiConsole_display(ULog_CImGuiConsole* self, bool* bInteractingWithTextbox);
 
-void ULog_addMessageToLow(const char* message, ULog_LogType type);
+void ULog_addMessageToLog(const char* message, ULog_LogType type);
 void ULog_addCommand(const char* cmd, const char* cmdHint, ULog_ImGuiConsole_CommandFunc func);
 
 void ULog_setLogColour(ULog_CImGuiConsole* self, ULog_Vec4 colour, ULog_LogType type);

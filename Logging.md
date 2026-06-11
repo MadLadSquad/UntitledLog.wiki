@@ -10,11 +10,11 @@ The `LogType` enum looks like this:
 ```cpp
 enum LogType
 {
-    ULOG_LOG_TYPE_WARNING,
-    ULOG_LOG_TYPE_ERROR,
-    ULOG_LOG_TYPE_NOTE,
-    ULOG_LOG_TYPE_SUCCESS,
-    ULOG_LOG_TYPE_MESSAGE
+    ULOG_LOG_TYPE_SUCCESS = 0,
+    ULOG_LOG_TYPE_WARNING = 1,
+    ULOG_LOG_TYPE_ERROR = 2,
+    ULOG_LOG_TYPE_MESSAGE = 3,
+    ULOG_LOG_TYPE_NOTE = 4
 };
 ```
 Different log types are prepended with different text and are displayed with different colours when logging to the terminal or imgui console widget.
@@ -22,7 +22,7 @@ Different log types are prepended with different text and are displayed with dif
 ### Configuring the logger
 To configure the logger, you can use the following functions:
 
-1. `setCrashOnErrors` - if set to `true`, the application will terminate when an error is encountered
+1. `setCrashOnError` - if set to `true`, the application will terminate when an error is encountered
 1. `setCurrentLogFile` - sets the current log file to the provided string location. This resets the file stream if one was previously open and opens a new file stream
 1. `setEnableLogging` - if set to `false`, calling any log function will not produce any output
 1. `setLogOperation` - changes the log operation
