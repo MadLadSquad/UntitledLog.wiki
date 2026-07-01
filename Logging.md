@@ -26,6 +26,7 @@ To configure the logger, you can use the following functions:
 1. `setCurrentLogFile` - sets the current log file to the provided string location. This resets the file stream if one was previously open and opens a new file stream
 1. `setEnableLogging` - if set to `false`, calling any log function will not produce any output
 1. `setLogOperation` - changes the log operation
+1. `setMaxLogMessages` - sets the maximum number of messages kept in the in-memory log used by the imgui console widget. Once the log grows past this limit, the oldest messages are dropped. Passing `0` disables the limit. Defaults to `1000`
 
 There are 3 types of log operations, which are represented by the `LogOperations` enum:
 ```cpp
@@ -44,6 +45,7 @@ void ULog_Logger_setCrashOnError(bool bError);
 void ULog_Logger_setEnableLogging(bool bEnable);
 void ULog_Logger_setCurrentLogFile(const char* file);
 void ULog_Logger_setLogOperations(ULog_LogOperations op);
+void ULog_Logger_setMaxLogMessages(size_t max);
 void ULog_Logger_log(ULog_LogType type, const char* fmt, ...);
 void ULog_Logger_logV(ULog_LogType type, const char* fmt, va_list va_list);
 ```
