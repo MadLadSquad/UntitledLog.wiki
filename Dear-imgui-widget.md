@@ -10,8 +10,8 @@ To use the console widget, create an instance of the `ULog::ImGuiConsole` class.
 class ImGuiConsole
 {
 public:
-    void displayFull(bool& bOpen, bool* bInteractingWithTextbox) const noexcept;
-    void display(bool* bInteractingWithTextbox) const noexcept;
+    void displayFull(bool& bOpen, bool* bInteractingWithTextbox = nullptr) const noexcept;
+    void display(bool* bInteractingWithTextbox = nullptr) const noexcept;
 
     static void addToMessageLog(const std::string& msg, LogType type) noexcept;
     static void addCommand(const CommandType& cmd) noexcept;
@@ -23,15 +23,25 @@ public:
 ### Display functions
 There are 2 functions which can be used to render the widget:
 
-1. `display` - renders the widget inline. Takes an optional boolean that, if not set to `nullptr`, can be used to check if the user is currently interacting with a text box
-1. `displayFull` - renders the widget inside a dear imgui window. Takes a boolean reference for checking whether the window is open, and an optional boolean that, if not set to `nullptr`, can be used to check if the user is currently interacting with a text box
+1. `display` - renders the widget inline. Takes an optional pointer to a boolean (defaults to `nullptr`) that, if set, is written to `true` while the user is interacting with the command text box
+1. `displayFull` - renders the widget inside a dear imgui window titled `Developer Console`. Takes a boolean reference for checking whether the window is open, and the same optional `bInteractingWithTextbox` pointer (defaults to `nullptr`) as `display`
+
+The rendered widget shows the message log followed by a command input box and a `Send` button. Pressing `Enter` inside the box submits the command just like the `Send` button, and the view auto-scrolls to the bottom while it is already scrolled to the end.
+
+### Built-in commands
+When the widget is compiled in, two commands are registered automatically:
+
+1. `clear` - clears the message log
+1. `help` - prints every registered command together with its hint
 
 ### Messages and commands
 The remaining functions deal with adding custom commands and controlling the formatting of messages:
 
 1. `addToMessageLog` - Adds a coloured message without the formatting that's prepended to all messages
 1. `addCommand` - Adds a custom console command
-1. `setLogColour` - Changes the colour for a log type
+1. `setLogColour` - Changes the colour used for a given log type
+
+Each log type has a default colour: success is green, warning is yellow, error is red, note is blue and message is white. Use `setLogColour` with the desired `ImVec4` (or `ULog_Vec4` in the C API) to override any of them per console instance.
 
 The `addCommand` function takes an instance of `CommandType`, which looks like this:
 ```cpp

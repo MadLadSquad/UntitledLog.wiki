@@ -37,6 +37,7 @@ enum LogOperations
     ULOG_LOG_OPERATION_FILE_AND_TERMINAL,
 };
 ```
+`ULOG_LOG_OPERATION_TERMINAL` is the default operation. When `ULOG_LOG_OPERATION_FILE_AND_TERMINAL` is used, the message is formatted once and written to both streams, so the file and terminal lines always share a single timestamp.
 
 ## C API
 The C API is really similar to the C++ API and looks like this:

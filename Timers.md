@@ -13,7 +13,11 @@ public:
     [[nodiscard]] double get() const noexcept;
 };
 ```
-As you can see, the functions are self-explanatory.
+As you can see, the functions are self-explanatory:
+
+1. `start` - starts recording time
+1. `stop` - captures the elapsed time since the last `start` call. It does not reset the timer, so it can be called repeatedly to keep sampling the elapsed time
+1. `get` - returns the duration, **in milliseconds**, between the last `start` and `stop` calls
 
 > [!TIP]
 > To reuse timers, you can just call `start` after calling `stop`. This will reset the timer, as `stop` does not reset the timer and only records the time since the start of the recording.
